@@ -116,9 +116,7 @@ const GameItem = ({
       title={`${game.homeTeam}${score !== undefined ? ` ${score} ` : " - "}${game.awayTeam}`}
       subtitle={formatDate(game.timestamp)}
       accessories={
-        game.gameOutcome !== null
-          ? [{ tag: { value: game.gameOutcome, color: colorMapping[game.gameOutcome] } }]
-          : []
+        game.gameOutcome !== null ? [{ tag: { value: game.gameOutcome, color: colorMapping[game.gameOutcome] } }] : []
       }
       detail={<GameDetail game={game} headToHead={headToHead} />}
       actions={
@@ -216,21 +214,13 @@ export default function Schedule({ gender }: { gender?: string }) {
   if (isLoading || sections === null) {
     return (
       <List navigationTitle="Schedule" isLoading={isLoading}>
-        <List.EmptyView
-          icon={Icon.SoccerBall}
-          title={isLoading ? "Loading…" : "Unable to load schedule"}
-        />
+        <List.EmptyView icon={Icon.SoccerBall} title={isLoading ? "Loading…" : "Unable to load schedule"} />
       </List>
     );
   }
 
   return (
-    <List
-      filtering={false}
-      navigationTitle="Schedule"
-      isLoading={isLoading}
-      isShowingDetail={showDetails}
-    >
+    <List filtering={false} navigationTitle="Schedule" isLoading={isLoading} isShowingDetail={showDetails}>
       <GamesList
         title="Next game"
         games={sections.nextGame}
